@@ -1595,11 +1595,34 @@ Dougie
 <div class="js-section-render">
 <header class="section__header">
 <h3 class="section__title">
-<div class="s">
-Only 13 days
-</div>
+<div class="s" id="days-married">July 18, 2026</div>
 </h3>
 </header>
+<script>
+  (function () {
+    const counter = document.getElementById("days-married");
+    const wedding = Date.UTC(2026, 6, 18);
+    const nyDate = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      year: "numeric", month: "numeric", day: "numeric"
+    });
+
+    function updateCounter() {
+      if (!counter.isConnected) return;
+      const now = new Date();
+      const { year, month, day } = Object.fromEntries(
+        nyDate.formatToParts(now).map(part => [part.type, part.value])
+      );
+      // Compare calendar dates in UTC so daylight saving changes don't affect the count.
+      const today = Date.UTC(year, month - 1, day);
+      const days = Math.max(0, (today - wedding) / 86400000);
+      counter.textContent = `Only ${days} ${days === 1 ? "day" : "days"}`;
+      setTimeout(updateCounter, 60000 - (now.getTime() % 60000));
+    }
+
+    updateCounter();
+  })();
+</script>
 <div class="section__text">
 since we tied the knot!
 </div>
