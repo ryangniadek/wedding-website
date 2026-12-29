@@ -27,6 +27,14 @@ body {
 
 /* Menu */
 
+@media (max-width: 1023px) {
+  .menu {
+    left: 0;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
 .menu {
   font-size: 15px;
   font-weight: 500;
@@ -342,7 +350,38 @@ body {
 <meta name="csrf-param" content="authenticity_token">
 <meta name="csrf-token" content="_Tc4_R7tdlLmmu_zNAFJcnJcDVdEZJ_s5DNToJi-MARtpmvDd9KuVQftY2sEbCnSfzq7D-po7O-RBcg_c84zcA">
 
-<link rel="stylesheet" href="assets/wedding-album.css">
+<style>
+.wedding-album {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 14px 20px;
+  background: #926c42;
+  color: white;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.35;
+}
+
+.wedding-album a {
+  padding: 11px 22px;
+  border: 1px solid white;
+  color: white;
+  font-size: 14px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.wedding-album a:hover,
+.wedding-album a:focus-visible {
+  background: white;
+  color: #926c42;
+}
+</style>
 </head>
 <body class="page-home v1  has-menu  ">
 
